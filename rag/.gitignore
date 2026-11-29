@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 .DS_Store
 .pytest_cache/
+
+# Datasets reserved for Module 4: Advanced RAG
+data/raw/order_399.html
+data/raw/order_500.html
+data/processed/order_399.txt
+data/processed/order_500.txt
