@@ -1,98 +1,268 @@
-# AI Methodologist — RAG-based Educational Assistant
+# AI Methodologist
+
+A Retrieval-Augmented Generation (RAG) assistant
+for educational professionals in Kazakhstan.
+
+EPAM Tech Orda — Generative AI Program
+Module 3: Retrieval-Augmented Generation
 
 ## 1. Project Overview
 
-AI Methodologist is a Retrieval-Augmented Generation
-(RAG) application designed to help teachers in Kazakhstan
-find relevant information in official educational regulations.
+AI Methodologist helps teachers find relevant
+information in official educational regulations
+of the Republic of Kazakhstan.
 
-The system provides context-aware answers based on
-retrieved documents rather than relying solely on
-the knowledge of a large language model.
+The application retrieves relevant document fragments
+from a vector database and generates grounded answers
+using a large language model.
 
 ## 2. Project Objectives
 
-- Provide semantic search across educational documents.
-- Generate answers grounded in official sources.
-- Display references to retrieved documents.
+- Provide semantic search across educational regulations.
+- Generate answers based on official documents.
 - Reduce hallucinations and unsupported statements.
-- Demonstrate a complete RAG architecture.
+- Provide transparent source attribution.
+- Distinguish responsibilities of professional roles.
+- Demonstrate an end-to-end RAG architecture.
 
 ## 3. Target Audience
 
 - School teachers
+- Class teachers
 - Methodologists
 - School administrators
 - Education professionals in Kazakhstan
 
 ## 4. Dataset
 
-The dataset will contain selected official educational
-regulations of the Republic of Kazakhstan, including:
+The Module 3 dataset consists of Order No. 130
+dated April 6, 2020, concerning mandatory
+documentation for educational professionals.
 
-- Order No. 399 — Standard educational curricula.
-- Order No. 500 — Standard educational plans.
+Official source:
+https://old.adilet.zan.kz/rus/docs/V2000020317
 
-Each document chunk will contain metadata:
+The dataset contains original HTML and processed text.
 
-- Document title
-- Document number
-- Section
-- Source URL
-- Language
-- Document version
+| Parameter | Value |
+|---|---|
+| Source documents | 1 |
+| Language | Russian |
+| Regular chunks | 149 |
+| Structured chunks | 9 |
+| Total indexed chunks | 158 |
+| Embedding dimensions | 1536 |
+| Chunk size | 1500 characters |
+| Chunk overlap | 200 characters |
+
+Structured chunks preserve professional roles
+and responsibilities from Appendix 3.
 
 ## 5. Technology Stack
 
-- Python 3.12
-- PostgreSQL with pgvector
-- Docker Compose
-- OpenAI Embeddings API
-- OpenAI LLM API
-- Streamlit
-- Git
+| Component | Technology |
+|---|---|
+| Programming language | Python 3.12 |
+| Database | PostgreSQL 16 |
+| Vector extension | pgvector |
+| Infrastructure | Docker Compose |
+| Embedding model | text-embedding-3-small |
+| Language model | gpt-4.1-mini |
+| User interface | Streamlit |
+| HTML parsing | BeautifulSoup and lxml |
+| Database client | Psycopg |
+| Version control | Git |
+
+The RAG pipeline is implemented without LangChain
+to demonstrate its underlying mechanisms.
 
 ## 6. System Architecture
 
 ### Indexing Pipeline
 
-Documents -> Text chunks -> Embeddings -> Vector database
+    HTML Documents
+        |
+    Document Parser
+        |
+    Chunking
+        |
+    Metadata Enrichment
+        |
+    Batch Embeddings
+        |
+    PostgreSQL + pgvector
 
 ### Retrieval and Generation Pipeline
 
-User question -> Query embedding -> Vector search
--> Retrieved context -> LLM -> Answer with references
+    User Question
+        |
+    Query Expansion
+        |
+    Embedding Client
+        |
+    Query Routing
+        |
+    Semantic Search / Metadata Filtering
+        |
+    Context Builder
+        |
+    LLM Client
+        |
+    Answer with Sources
 
-## 7. Functional Requirements
+## 7. Implemented Features
 
-- Import and process educational documents.
+- HTML document parsing.
+- Fixed-size chunking with overlap.
+- Structure-aware chunking.
+- Metadata enrichment.
+- Semantic vector search.
+- Cosine similarity ranking.
+- Batch embedding generation.
+- Batch database insertion.
+- Resumable regular document indexing.
+- Educational abbreviation expansion.
+- Rule-based query routing.
+- Role-based metadata filtering.
+- Grounded answer generation.
+- Source attribution.
+- Interactive Streamlit interface.
+
+## 8. Installation and Setup
+
+### Prerequisites
+
+- Python 3.12
+- Docker and Docker Compose
+- OpenAI API key
+
+Run all commands from the rag directory.
+
+### Step 1: Create a virtual environment
+
+    python3.12 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+
+### Step 2: Configure environment variables
+
+    cp .env.example .env
+
+Set your own OPENAI_API_KEY in the .env file.
+
+Never commit API credentials to the repository.
+
+### Step 3: Start PostgreSQL
+
+    docker compose up -d
+    docker compose ps
+
+Wait until the database container is healthy.
+
+### Step 4: Initialize the database
+
+    docker compose exec -T db psql -U rag_user -d rag_db -v ON_ERROR_STOP=1 < sql/init.sql
+
+### Step 5: Index the dataset
+
+    python -m src.ingest --order 130 --batch-size 50
+
+### Step 6: Index structured sections
+
+    python -m src.ingest_structured
+
+Run structured indexing only once on a fresh database.
+Duplicate prevention is currently implemented only
+for regular document indexing.
+
+The expected total is 158 indexed chunks.
+
+### Step 7: Start the application
+
+    streamlit run app.py --server.address 127.0.0.1
+
+Open http://localhost:8501 in your browser.
+
+## 9. Example Questions
+
+- Какие документы обязан вести учитель школы?
+- Какие документы обязан вести классный руководитель?
+- Обязательно ли составлять КСП?
+- Можно ли вести документацию в электронном виде?
+- Каким приказом утвержден перечень документов педагогов?
+
+Out-of-domain test:
+
+- Какая столица Франции?
+
+The assistant should acknowledge insufficient
+context when relevant information is unavailable.
+
+## 10. Evaluation
+
+The application was developed iteratively:
+
+- V1.0: Naive RAG.
+- V2.0: Structured chunking and query expansion.
+- V2.1: Role-based metadata filtering.
+
+Manual evaluation demonstrated improvements
+in role-specific retrieval and answer accuracy.
+
+Detailed evaluation results:
+
+[Evaluation report](tests/evaluation.md)
+
+## 11. Functional Requirements
+
+- Process educational documents.
 - Generate and store vector embeddings.
-- Retrieve relevant document chunks.
+- Retrieve relevant document fragments.
 - Generate context-aware answers.
-- Display source references.
-- Handle questions with insufficient context.
+- Display retrieved sources.
+- Handle insufficient context.
 
-## 8. Non-functional Requirements
+## 12. Non-functional Requirements
 
 - Reproducible local environment.
-- Modular Python architecture.
-- Secure API key management.
-- Multilingual document support.
-- Clear and user-friendly interface.
+- Modular architecture.
+- Secure API credential management.
+- Transparent retrieval results.
+- User-friendly interface.
 
-## 9. Limitations
+## 13. Limitations
 
-- The system uses a limited educational dataset.
-- Answers depend on document quality and retrieval accuracy.
-- Internet access is required for external AI APIs.
-- The system does not replace official legal consultation.
+- The dataset is limited to Order No. 130.
+- Structured parsing focuses on Appendix 3.
+- Role detection relies on regular expressions.
+- Complex tables are not fully supported.
+- Evaluation is manual and limited in scope.
+- Conversation history is not passed to the LLM.
+- Generated answers may contain inaccuracies.
+- Internet access and an OpenAI API key are required.
 - Regulatory updates require dataset re-indexing.
 
-## 10. Demonstration
+The application is an educational prototype and
+does not replace official regulatory documents
+or professional legal advice.
 
-Video: To be added after implementation.
+## 14. Future Development
 
-## 11. Author
+The following improvements are planned for
+Module 4: Advanced RAG:
+
+- Orders No. 399 and No. 500.
+- Advanced table processing.
+- Hybrid search.
+- Reranking.
+- Advanced query routing.
+- Automated RAG evaluation.
+
+## 15. Demonstration Video
+
+Video link: To be added.
+
+## 16. Author
 
 Anton Danchev
 
