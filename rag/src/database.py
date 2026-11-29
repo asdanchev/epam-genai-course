@@ -105,3 +105,20 @@ class DatabaseClient:
                 """,
                 (vector, vector, limit)
             ).fetchall()
+
+    def search_by_role(self, embedding, role, limit=5):
+        vector = np.array(embedding, dtype=np.float32)
+
+        with self.connect() as conn:
+            return conn.execute(
+                """
+                SELECT id, content, metadata,
+                    1 - (embedding <=> %s) AS similarity
+                FROM document_chunks
+                WHERE metadata->>'chunking_strategy' = 'structured'
+                  AND metadata->>'role' = %s
+                ORDER BY embedding <=> %s
+                LIMIT %s
+                """,
+                (vector, role, vector, limit)
+            ).fetchall()

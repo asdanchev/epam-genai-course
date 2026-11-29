@@ -25,3 +25,31 @@ def expand_query(question: str) -> str:
         )
 
     return expanded
+
+
+ROLE_PATTERNS = {
+    "Классный руководитель":
+        r"классн\w*\s+руководител\w*",
+
+    "Социальный педагог":
+        r"социальн\w*\s+педагог\w*",
+
+    "Педагог-психолог":
+        r"психолог\w*",
+
+    "Педагоги всех учебных предметов":
+        r"учител\w*|предметник\w*"
+}
+
+
+def detect_role(question: str) -> str | None:
+    matches = [
+        role
+        for role, pattern in ROLE_PATTERNS.items()
+        if re.search(pattern, question, re.IGNORECASE)
+    ]
+
+    if len(matches) == 1:
+        return matches[0]
+
+    return None

@@ -1,7 +1,7 @@
 from src.embeddings import EmbeddingClient
 from src.database import DatabaseClient
 from src.llm import LLMClient
-from src.query import expand_query
+from src.query import expand_query, detect_role
 
 
 class RAGEngine:
@@ -13,6 +13,18 @@ class RAGEngine:
     def retrieve(self, question, top_k=5):
         expanded = expand_query(question)
         vector = self.embeddings.embed(expanded)
+
+        role = detect_role(question)
+
+        if role:
+            filtered = self.db.search_by_role(
+                vector,
+                role,
+                limit=top_k
+            )
+
+            if filtered:
+                return filtered
 
         regular = self.db.search(vector, limit=top_k * 2)
         structured = self.db.search_structured(
