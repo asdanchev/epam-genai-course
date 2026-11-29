@@ -1,6 +1,7 @@
 from src.embeddings import EmbeddingClient
 from src.database import DatabaseClient
 from src.llm import LLMClient
+from src.query import expand_query
 
 
 class RAGEngine:
@@ -9,15 +10,45 @@ class RAGEngine:
         self.db = DatabaseClient()
         self.llm = LLMClient()
 
+    def retrieve(self, question, top_k=5):
+        expanded = expand_query(question)
+        vector = self.embeddings.embed(expanded)
+
+        regular = self.db.search(vector, limit=top_k * 2)
+        structured = self.db.search_structured(
+            vector, limit=top_k
+        )
+
+        candidates = {
+            doc["id"]: doc
+            for doc in regular + structured
+        }
+
+        for doc in candidates.values():
+            metadata = doc["metadata"]
+
+            boost = (
+                0.05
+                if metadata.get("chunking_strategy") == "structured"
+                else 0.0
+            )
+
+            doc["ranking_score"] = doc["similarity"] + boost
+
+        ranked = sorted(
+            candidates.values(),
+            key=lambda doc: doc["ranking_score"],
+            reverse=True
+        )
+
+        return ranked[:top_k]
+
     def ask(self, question: str, top_k: int = 5):
         if not question.strip():
             raise ValueError("Question must not be empty")
 
-        # Step 1: Generate query embedding
-        vector = self.embeddings.embed(question)
-
-        # Step 2: Retrieve relevant documents
-        documents = self.db.search(vector, limit=top_k)
+        expanded = expand_query(question)
+        documents = self.retrieve(question, top_k)
 
         if not documents:
             return {
@@ -25,7 +56,6 @@ class RAGEngine:
                 "sources": []
             }
 
-        # Step 3: Build context
         context_parts = []
 
         for index, doc in enumerate(documents, start=1):
@@ -33,15 +63,19 @@ class RAGEngine:
 
             context_parts.append(
                 f"Source [{index}]\n"
+                f"Title: {metadata['title']}\n"
                 f"Order: {metadata['order_number']}\n"
+                f"Date: {metadata['document_date']}\n"
+                f"Appendix: {metadata.get('appendix', 'Unknown')}\n"
+                f"Section: {metadata.get('section', 'Unknown')}\n"
+                f"Role: {metadata.get('role', 'Unknown')}\n"
                 f"URL: {metadata['source_url']}\n"
                 f"Content:\n{doc['content']}"
             )
 
         context = "\n\n".join(context_parts)
 
-        # Step 4: Generate grounded answer
-        answer = self.llm.generate(question, context)
+        answer = self.llm.generate(expanded, context)
 
         return {
             "answer": answer,

@@ -62,3 +62,46 @@ class DatabaseClient:
             ).fetchone()
 
             return result["total"]
+
+    def insert_batch(self, chunks):
+        if not chunks:
+            return
+
+        rows = [
+            (
+                chunk["content"],
+                Jsonb(chunk["metadata"]),
+                np.array(
+                    chunk["embedding"],
+                    dtype=np.float32
+                )
+            )
+            for chunk in chunks
+        ]
+
+        with self.connect() as conn:
+            with conn.cursor() as cursor:
+                cursor.executemany(
+                    """
+                    INSERT INTO document_chunks
+                        (content, metadata, embedding)
+                    VALUES (%s, %s, %s)
+                    """,
+                    rows
+                )
+
+    def search_structured(self, embedding, limit=5):
+        vector = np.array(embedding, dtype=np.float32)
+
+        with self.connect() as conn:
+            return conn.execute(
+                """
+                SELECT id, content, metadata,
+                    1 - (embedding <=> %s) AS similarity
+                FROM document_chunks
+                WHERE metadata->>'chunking_strategy' = 'structured'
+                ORDER BY embedding <=> %s
+                LIMIT %s
+                """,
+                (vector, vector, limit)
+            ).fetchall()
