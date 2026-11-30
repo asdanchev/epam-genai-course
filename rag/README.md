@@ -260,7 +260,7 @@ Module 4: Advanced RAG:
 
 ## 15. Demonstration Video
 
-Video link: To be added.
+[Watch the Module 3 RAG demonstration](https://drive.google.com/file/d/17FxkVSp-QEjTUczB-cMBKiJUvs4ST9m8/view?usp=drive_link)
 
 ## 16. Author
 
