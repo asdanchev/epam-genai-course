@@ -1,3 +1,4 @@
+from src.ranking import reciprocal_rank_fusion
 from src.query import detect_roles
 from src.embeddings import EmbeddingClient
 from src.database import DatabaseClient
@@ -23,6 +24,7 @@ class RAGEngine:
 
         candidates = {}
 
+        # Semantic retrieval.
         for doc in self.db.search(
             vector,
             limit=candidate_limit,
@@ -43,11 +45,10 @@ class RAGEngine:
             ):
                 candidates[doc["id"]] = doc
 
-        ranked = []
+        semantic = []
 
         for doc in candidates.values():
             metadata = doc["metadata"]
-
             score = float(doc["similarity"])
 
             if metadata.get("chunking_strategy") == "structured":
@@ -56,14 +57,86 @@ class RAGEngine:
             if metadata.get("role") in roles:
                 score += 0.15
 
+            semantic.append({
+                **doc,
+                "semantic_score": score,
+            })
+
+        semantic.sort(
+            key=lambda doc: (
+                -doc["semantic_score"],
+                doc["id"],
+            ),
+        )
+
+        semantic = semantic[:candidate_limit]
+
+        # Lexical retrieval.
+        lexical = self.db.search_lexical_weighted(
+            expanded,
+            limit=candidate_limit,
+        )
+
+        # Retrieve actual cosine similarity for lexical-only
+        # candidates and keep benchmark compatibility.
+        with self.db.connect() as conn:
+            rows = conn.execute("""
+                SELECT
+                    id,
+                    1 - (embedding <=> %s) AS similarity
+                FROM document_chunks
+                WHERE id = ANY(%s)
+            """, (
+                str(vector),
+                [doc["id"] for doc in lexical],
+            )).fetchall()
+
+        similarities = {
+            row["id"]: float(row["similarity"])
+            for row in rows
+        }
+
+        combined = {
+            doc["id"]: dict(doc)
+            for doc in semantic
+        }
+
+        for doc in lexical:
+            document_id = doc["id"]
+
+            if document_id not in combined:
+                combined[document_id] = {
+                    **doc,
+                    "similarity": similarities[document_id],
+                }
+
+            combined[document_id]["lexical_score"] = float(
+                doc["lexical_score"]
+            )
+
+        # Weighted Reciprocal Rank Fusion.
+        scores = reciprocal_rank_fusion(
+            rankings=[
+                [doc["id"] for doc in semantic],
+                [doc["id"] for doc in lexical],
+            ],
+            weights=[0.6, 0.4],
+            k=60,
+        )
+
+        ranked = []
+
+        for document_id, doc in combined.items():
             ranked.append({
                 **doc,
-                "ranking_score": score,
+                "ranking_score": scores[document_id],
             })
 
         ranked.sort(
-            key=lambda doc: doc["ranking_score"],
-            reverse=True,
+            key=lambda doc: (
+                -doc["ranking_score"],
+                doc["id"],
+            ),
         )
 
         return ranked[:top_k]

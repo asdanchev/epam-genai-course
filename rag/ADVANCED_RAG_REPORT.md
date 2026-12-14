@@ -330,3 +330,109 @@ Reciprocal Rank Fusion.
 
 Detailed results:
 results/enhanced_v22_dev_k5.json
+
+### Iteration 3 — Hybrid Search and Reciprocal Rank Fusion
+
+Date: 2026-12-14
+Version: v2.3
+
+#### Motivation
+
+The previous iteration improved role-aware
+semantic retrieval but continued to miss exact
+regulatory terminology and specific document
+requirements.
+
+#### Lexical Retrieval Experiments
+
+PostgreSQL Russian full-text search was
+evaluated using strict AND matching and
+relaxed OR matching.
+
+Initial experiments demonstrated that
+frequent generic terms could dominate
+lexical rankings.
+
+An IDF-weighted retrieval method was
+introduced to prioritize informative terms.
+
+On four selected answerable diagnostic queries:
+
+- Standard FTS MRR@10: 0.1607
+- IDF-weighted FTS MRR@10: 0.5833
+
+These diagnostic results are not representative
+of the complete evaluation dataset.
+
+#### Implemented Changes
+
+- Added PostgreSQL Russian full-text search.
+- Created a GIN full-text index.
+- Implemented IDF-weighted lexical retrieval.
+- Preserved role-aware semantic retrieval.
+- Added weighted Reciprocal Rank Fusion.
+- Semantic channel weight: 0.6.
+- Lexical channel weight: 0.4.
+- RRF smoothing constant: 60.
+- Candidate limit: 20 per channel.
+- Final retrieval limit: 5.
+
+The embedding model and corpus remained unchanged.
+
+#### Evaluation Results
+
+| Metric | Baseline | v2.2 | v2.3 | Relative improvement |
+|---|---:|---:|---:|---:|
+| Evidence Recall@5 | 0.7404 | 0.8750 | 0.9423 | +27.27% |
+| MRR@5 | 0.6330 | 0.7535 | 0.8340 | +31.75% |
+| Precision@5 | 0.2154 | 0.2731 | 0.3385 | +57.15% |
+| Complete Evidence Rate | 0.7308 | 0.8654 | 0.9423 | +28.94% |
+| Rejection Rate | 0.0000 | 0.0000 | 0.0000 | N/A |
+| False Rejection Rate | 0.0000 | 0.0000 | 0.0000 | Unchanged |
+| Mean latency (ms) | 339.7228 | 322.1044 | 398.4498 | +17.29% |
+| Median latency (ms) | 293.7766 | 301.6864 | 345.0325 | +17.45% |
+
+#### Qualitative Analysis
+
+Hybrid retrieval significantly improved
+exact regulatory terminology retrieval.
+
+Complete evidence was retrieved for
+49 out of 52 answerable questions,
+compared with 38 in the baseline.
+
+Complete retrieval failures decreased
+from 13 to 3, a reduction of 76.92%.
+
+However, Q001 and Q021 demonstrated
+regressions compared with v2.2.
+
+The hybrid implementation increased
+retrieval latency in the observed runs.
+
+The IDF implementation computes corpus
+statistics during retrieval, which may
+limit scalability for larger collections.
+The weighted search currently scans the
+corpus rather than benefiting directly
+from the GIN index.
+
+Lexical scores may also be misleading
+when query terms absent from the corpus
+are excluded from score normalization.
+
+Out-of-domain rejection remains unresolved.
+
+#### Conclusion
+
+The primary MRR@5 metric improved by
+31.75% relative to the original baseline.
+
+The predefined 30% improvement target
+has been reached on the development dataset.
+
+Independent holdout evaluation and
+stability verification remain necessary.
+
+Detailed results:
+results/enhanced_v23_dev_k5.json
