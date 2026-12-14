@@ -1,0 +1,249 @@
+# Advanced RAG: AI Methodologist Improvement
+
+**Author:** Anton Danchev
+**Course:** EPAM Tech Orda — Generative AI
+**Module:** 4 — Advanced RAG
+**Start date:** 2026-12-14
+**Status:** Research kickoff
+
+## 1. Research Objective
+
+Improve the retrieval quality of an existing
+RAG-based educational assistant for Kazakhstan.
+
+The system must retrieve relevant regulatory
+evidence and distinguish responsibilities
+of different educational professionals.
+
+## 2. Baseline System
+
+- Application: AI Methodologist v2.1
+- Git commit: 19ee528
+- Git tag: v1.0-module3
+- Dataset: Order No. 130
+- Regular chunks: 149
+- Structured chunks: 9
+- Total chunks: 158
+- Embedding model: text-embedding-3-small
+- Embedding dimensions: 1536
+- Database: PostgreSQL 16 with pgvector
+- Python: 3.12.16
+
+## 3. Business and User Value
+
+Incorrect retrieval of regulatory requirements
+may lead to incorrect recommendations concerning
+mandatory educational documentation.
+
+Accurate retrieval and professional role
+disambiguation are therefore essential
+for user trust and answer reliability.
+
+## 4. Preliminary Findings
+
+Initial diagnostic testing identified:
+
+- Incomplete professional role detection.
+- Confusion between school directors and deputies.
+- Missing relevant structured sections for PMPC.
+- Retrieval of irrelevant context for
+  out-of-domain questions.
+- Lack of automated retrieval evaluation.
+
+Six of eight role-specific diagnostic questions
+retrieved the expected structured section.
+
+These observations are preliminary and do not
+constitute the final baseline benchmark.
+
+## 5. Evaluation Metrics
+
+### Primary Metrics
+
+- Recall@5: completeness of relevant evidence.
+- MRR@5: ranking quality of relevant evidence.
+
+### Secondary Metrics
+
+- Precision@5.
+- Retrieval latency.
+- Out-of-domain rejection rate.
+
+The target is a relative improvement of at least
+30% in one primary metric.
+
+## 6. Evaluation Methodology
+
+The planned benchmark contains 90 questions:
+
+- 18 direct role-specific questions.
+- 18 paraphrased and abbreviation-based questions.
+- 18 document-specific questions.
+- 12 multi-role comparison questions.
+- 12 general regulatory questions.
+- 12 out-of-domain questions.
+
+Questions will be annotated with relevant evidence.
+
+Regular and structured chunks containing valid
+evidence will both be considered during evaluation.
+
+The dataset will be divided into development
+and held-out evaluation subsets.
+
+Out-of-domain questions will be evaluated separately
+from Recall@5 and MRR@5.
+
+Baseline and enhanced systems will be evaluated
+using the same dataset, corpus, embedding model,
+and retrieval limits.
+
+## 7. Enhancement Hypotheses
+
+Potential improvements include:
+
+- Extended professional role detection.
+- Multi-role query routing.
+- Hybrid lexical and semantic retrieval.
+- Metadata-aware reranking.
+- Relevance-based context rejection.
+
+The final enhancement approach will be selected
+after automated baseline measurements.
+
+## 8. Success Criteria
+
+- At least 30% relative improvement in
+  one primary metric.
+- Reproducible automated measurements.
+- Validation on held-out questions.
+- Analysis of retrieval latency and trade-offs.
+- Documented limitations and conclusions.
+
+## 9. Experiment History
+
+### Iteration 0 — Research Kickoff
+
+Repository and database verified.
+Existing architecture reviewed.
+Preliminary retrieval issues identified.
+
+Formal baseline evaluation is pending.
+
+### Corpus Snapshot
+
+- Exported chunks: 158
+- Unique chunk keys: 158
+- Duplicate chunk keys: 0
+- Snapshot: evaluation/corpus.json
+- SHA256:
+  f16fa3ef0705b715f7ad36e74a8b1e98f9e2f371309b15ef7196572414cdacc4
+
+The corpus snapshot will remain unchanged
+during baseline and enhanced retrieval evaluation.
+
+### Iteration 1 — Automated Baseline Evaluation
+
+Date: 2026-12-14
+
+The original v2.1 retrieval implementation
+was evaluated without modifications.
+
+Evaluation conditions:
+
+- Dataset split: development
+- Total questions: 60
+- Answerable questions: 52
+- Unanswerable questions: 8
+- Retrieval limit: 5
+- Corpus validation: PASS
+- Metric unit tests: 11 passed
+- Dataset SHA256:
+  bcd597fbf5a897348cb12e0c780ff8cf502be8e3f26a8a80ea3d466d587a0925
+
+#### Baseline Results
+
+| Metric | Baseline |
+|---|---:|
+| Evidence Recall@5 | 0.7404 |
+| MRR@5 | 0.6330 |
+| Precision@5 | 0.2154 |
+| Complete Evidence Rate | 0.7308 |
+| Out-of-domain rejection rate | 0.0000 |
+| False rejection rate | 0.0000 |
+| Mean retrieval latency (ms) | 339.7228 |
+| Median retrieval latency (ms) | 293.7766 |
+
+#### Target Values
+
+The minimum target is a 30% relative
+improvement in at least one primary metric.
+
+- Evidence Recall@5 target: approximately 0.9625
+- MRR@5 target: approximately 0.8229
+
+#### Initial Analysis
+
+- 38 answerable questions retrieved complete evidence.
+- 1 question retrieved partial evidence.
+- 13 questions failed to retrieve relevant evidence.
+- No out-of-domain questions were rejected.
+- Retrieval ranking requires improvement.
+
+The holdout dataset remains unused during
+enhancement development.
+
+Detailed results:
+results/baseline_dev_k5.json
+
+These measurements represent a single benchmark run.
+Repeated evaluations are required to assess stability.
+
+#### Retrieval Failure Analysis
+
+The baseline error analysis identified several
+architectural limitations:
+
+1. Overly broad role detection patterns.
+   Psychological consultation and correction
+   services may be incorrectly classified as
+   school psychologist responsibilities.
+
+2. Hard metadata filtering.
+   When a professional role is detected,
+   other potentially relevant documents
+   are excluded from retrieval.
+
+3. Incomplete abbreviation expansion.
+   Domain-specific abbreviations such as PMPC
+   and internal school control are not expanded.
+
+4. Semantic ambiguity.
+   Vector similarity does not reliably
+   distinguish document preparation from approval,
+   document forms from regulatory requirements,
+   or original provisions from amendments.
+
+5. Weak exact-term retrieval.
+   Appendix numbers and specific regulatory
+   terminology require better lexical matching.
+
+#### Planned Enhancement Iterations
+
+Iteration 2:
+Advanced query expansion and role-aware retrieval.
+
+Iteration 3:
+Hybrid semantic and lexical search using
+PostgreSQL full-text search and
+Reciprocal Rank Fusion (RRF).
+
+Iteration 4:
+Context-aware reranking and relevance filtering,
+if required by the evaluation results.
+
+Each iteration will be evaluated independently
+using the same development dataset and metrics.
+
+The holdout dataset will remain reserved
+for final comparative evaluation.

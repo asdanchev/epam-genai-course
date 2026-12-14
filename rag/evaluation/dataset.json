@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "Q001",
+    "category": "direct",
+    "question": "Какие ежедневные документы ведет учитель общеобразовательной школы?",
+    "evidence_groups": [
+      [
+        "130:structured:100001",
+        "130:regular:16"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q002",
+    "category": "direct",
+    "question": "Что учитель делает по итогам каждой четверти согласно приложению 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100001",
+        "130:regular:17",
+        "130:regular:28"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q003",
+    "category": "direct",
+    "question": "Что классный руководитель разрабатывает до начала учебного года?",
+    "evidence_groups": [
+      [
+        "130:structured:100002",
+        "130:regular:17"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q004",
+    "category": "direct",
+    "question": "Какие два документа ведет классный руководитель по итогам четверти и года согласно перечню приложения 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100002",
+        "130:regular:17"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q005",
+    "category": "direct",
+    "question": "Какой годовой план составляет социальный педагог школы?",
+    "evidence_groups": [
+      [
+        "130:structured:100003",
+        "130:regular:17",
+        "130:regular:18"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q006",
+    "category": "direct",
+    "question": "Какие сведения ведет социальный педагог в ЦС НОБД в течение года?",
+    "evidence_groups": [
+      [
+        "130:structured:100003",
+        "130:regular:18"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q007",
+    "category": "direct",
+    "question": "Какой план разрабатывает школьный педагог-психолог до начала года?",
+    "evidence_groups": [
+      [
+        "130:structured:100004",
+        "130:regular:18"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q008",
+    "category": "direct",
+    "question": "Какой журнал ведет педагог-психолог в течение учебного года?",
+    "evidence_groups": [
+      [
+        "130:structured:100004",
+        "130:regular:18"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q009",
+    "category": "direct",
+    "question": "Какие документы заместитель директора школы готовит до начала учебного года согласно пункту 5?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:18"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q010",
+    "category": "direct",
+    "question": "Какие книги заместитель директора школы заполняет в конце учебного года?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:19"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q011",
+    "category": "direct",
+    "question": "Какие планы директор школы утверждает до начала учебного года согласно пункту 6?",
+    "evidence_groups": [
+      [
+        "130:structured:100006",
+        "130:regular:19"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q012",
+    "category": "direct",
+    "question": "Когда руководитель школы утверждает рабочие учебные планы?",
+    "evidence_groups": [
+      [
+        "130:structured:100006",
+        "130:regular:19"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q013",
+    "category": "direct",
+    "question": "Какой журнал ведет регистратор психолого-медико-педагогической консультации?",
+    "evidence_groups": [
+      [
+        "130:structured:100007",
+        "130:regular:21"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q014",
+    "category": "direct",
+    "question": "Какой документ заполняют специалисты и педагоги психолого-медико-педагогической консультации согласно пункту 7?",
+    "evidence_groups": [
+      [
+        "130:structured:100007",
+        "130:regular:21"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q015",
+    "category": "direct",
+    "question": "Какие две программы разрабатывают специалисты кабинета психолого-педагогической коррекции?",
+    "evidence_groups": [
+      [
+        "130:structured:100008",
+        "130:regular:21"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q016",
+    "category": "direct",
+    "question": "Какой протокол составляют специалисты реабилитационного центра согласно пункту 8?",
+    "evidence_groups": [
+      [
+        "130:structured:100008",
+        "130:regular:21"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q017",
+    "category": "direct",
+    "question": "Какие планы разрабатывают специалисты аутизм-центра согласно пункту 9?",
+    "evidence_groups": [
+      [
+        "130:structured:100009",
+        "130:regular:21",
+        "130:regular:22"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q018",
+    "category": "direct",
+    "question": "Для кого специалисты аутизм-центра составляют рекомендации?",
+    "evidence_groups": [
+      [
+        "130:structured:100009",
+        "130:regular:22",
+        "130:regular:87"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q019",
+    "category": "paraphrase",
+    "question": "Нужно ли предметнику готовить КСП каждый день по расписанию?",
+    "evidence_groups": [
+      [
+        "130:structured:100001",
+        "130:regular:16"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q020",
+    "category": "paraphrase",
+    "question": "Когда школьному предметнику нужно составить КТП?",
+    "evidence_groups": [
+      [
+        "130:structured:100001",
+        "130:regular:16"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q021",
+    "category": "paraphrase",
+    "question": "Что кл. руководитель должен подготовить еще до первого учебного дня?",
+    "evidence_groups": [
+      [
+        "130:structured:100002",
+        "130:regular:17"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q022",
+    "category": "paraphrase",
+    "question": "Кто по перечню приложения 3 отвечает за табели успеваемости школьников по итогам четверти?",
+    "evidence_groups": [
+      [
+        "130:structured:100002",
+        "130:regular:17"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q023",
+    "category": "paraphrase",
+    "question": "В какой цифровой базе соцпед ведет паспорт школы?",
+    "evidence_groups": [
+      [
+        "130:structured:100003",
+        "130:regular:17",
+        "130:regular:18"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q024",
+    "category": "paraphrase",
+    "question": "Кто в школе вносит сведения о школьниках в НОБД по пункту 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100003",
+        "130:regular:18"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q025",
+    "category": "paraphrase",
+    "question": "Как фиксировать консультации школьного психолога в течение года?",
+    "evidence_groups": [
+      [
+        "130:structured:100004",
+        "130:regular:18"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q026",
+    "category": "paraphrase",
+    "question": "Когда должен быть готов годовой рабочий план психологической службы школы по пункту 4?",
+    "evidence_groups": [
+      [
+        "130:structured:100004",
+        "130:regular:18"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q027",
+    "category": "paraphrase",
+    "question": "Кто из администрации школы готовит тарификацию до начала занятий?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:18"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q028",
+    "category": "paraphrase",
+    "question": "Что завуч должен заполнять в конце года для учета выданных аттестатов?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:19"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q029",
+    "category": "paraphrase",
+    "question": "На ком лежит утверждение плана ВШК до начала учебного года?",
+    "evidence_groups": [
+      [
+        "130:structured:100006",
+        "130:regular:19"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q030",
+    "category": "paraphrase",
+    "question": "Должен ли глава школы утвердить план воспитательной работы перед началом года?",
+    "evidence_groups": [
+      [
+        "130:structured:100006",
+        "130:regular:19"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q031",
+    "category": "paraphrase",
+    "question": "Что ведет сотрудник регистратуры ПМПК для записи детей заранее?",
+    "evidence_groups": [
+      [
+        "130:structured:100007",
+        "130:regular:21"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q032",
+    "category": "paraphrase",
+    "question": "Как называется карта, которую оформляют педагоги ПМПК по перечню обязательных документов?",
+    "evidence_groups": [
+      [
+        "130:structured:100007",
+        "130:regular:21"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q033",
+    "category": "paraphrase",
+    "question": "Какие развивающие программы нужны специалистам КППК по пункту 8?",
+    "evidence_groups": [
+      [
+        "130:structured:100008",
+        "130:regular:21"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q034",
+    "category": "paraphrase",
+    "question": "Должен ли специалист реабилитационного центра фиксировать пребывание ребенка по перечню приложения 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100008",
+        "130:regular:21"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q035",
+    "category": "paraphrase",
+    "question": "Кто обязан отслеживать прогресс ребенка в аутизм-центре по пункту 9?",
+    "evidence_groups": [
+      [
+        "130:structured:100009",
+        "130:regular:22"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q036",
+    "category": "paraphrase",
+    "question": "Как называется индивидуальная программа ранней помощи в аутизм-центрах?",
+    "evidence_groups": [
+      [
+        "130:structured:100009",
+        "130:regular:21",
+        "130:regular:22",
+        "130:regular:86"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q037",
+    "category": "specific",
+    "question": "Какие пункты формы поурочного плана обязательны, включая действия ученика и ресурсы?",
+    "evidence_groups": [
+      [
+        "130:regular:26"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q038",
+    "category": "specific",
+    "question": "Какой максимальный процент СОР и СОЧ указан в форме классного журнала 5–11 классов?",
+    "evidence_groups": [
+      [
+        "130:regular:23",
+        "130:regular:24"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q039",
+    "category": "specific",
+    "question": "Как часто составляется циклограмма в дошкольной организации?",
+    "evidence_groups": [
+      [
+        "130:regular:6"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q040",
+    "category": "specific",
+    "question": "На сколько лет составляется программа развития школы?",
+    "evidence_groups": [
+      [
+        "130:regular:37"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q041",
+    "category": "specific",
+    "question": "Сколько лет после окончания школы хранится личное дело обучающегося?",
+    "evidence_groups": [
+      [
+        "130:regular:34"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q042",
+    "category": "specific",
+    "question": "Какие фотографии прилагают к личному делу школьника?",
+    "evidence_groups": [
+      [
+        "130:regular:34"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q043",
+    "category": "specific",
+    "question": "Сколько журналов консультаций ведется при наличии нескольких школьных психологов?",
+    "evidence_groups": [
+      [
+        "130:regular:36"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q044",
+    "category": "specific",
+    "question": "Что кратко описывается в графе «Рекомендации» журнала консультаций психолога?",
+    "evidence_groups": [
+      [
+        "130:regular:36"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q045",
+    "category": "specific",
+    "question": "На основании каких документов производят записи в журнале замещенных уроков?",
+    "evidence_groups": [
+      [
+        "130:regular:44"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q046",
+    "category": "specific",
+    "question": "Кто расписывается в журнале после проведенного в порядке замены урока?",
+    "evidence_groups": [
+      [
+        "130:regular:44",
+        "130:regular:45"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q047",
+    "category": "specific",
+    "question": "Как связан номер записи в алфавитной книге с номером личного дела?",
+    "evidence_groups": [
+      [
+        "130:regular:46"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q048",
+    "category": "specific",
+    "question": "Как записывают в алфавитную книгу вернувшегося после оформленного выбытия ученика?",
+    "evidence_groups": [
+      [
+        "130:regular:46"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q049",
+    "category": "specific",
+    "question": "Кто заполняет книгу учета выбывших и прибывших обучающихся?",
+    "evidence_groups": [
+      [
+        "130:regular:48"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q050",
+    "category": "specific",
+    "question": "По каким трем направлениям ведется книга регистрации приказов школы?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:19",
+        "130:regular:49",
+        "130:regular:50"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q051",
+    "category": "specific",
+    "question": "Куда сдают остаток чистых и испорченных бланков аттестатов основной средней школы?",
+    "evidence_groups": [
+      [
+        "130:regular:52",
+        "130:regular:53"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q052",
+    "category": "specific",
+    "question": "Кто заверяет выгруженный годовой табель успеваемости и чем?",
+    "evidence_groups": [
+      [
+        "130:regular:31",
+        "130:regular:33"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q053",
+    "category": "specific",
+    "question": "Какой документ строгой отчетности обязателен для каждого педагога согласно примечанию к форме классного журнала?",
+    "evidence_groups": [
+      [
+        "130:regular:23",
+        "130:regular:24"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q054",
+    "category": "specific",
+    "question": "Каковы границы высокого, среднего и низкого уровня знаний в форме анализа СОР и СОЧ?",
+    "evidence_groups": [
+      [
+        "130:regular:28",
+        "130:regular:29"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q055",
+    "category": "comparison",
+    "question": "Кто разрабатывает план внутришкольного контроля и кто его утверждает до начала года?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:18"
+      ],
+      [
+        "130:structured:100006",
+        "130:regular:19"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q056",
+    "category": "comparison",
+    "question": "Кто готовит рабочий учебный план школы и кто утверждает его?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:18"
+      ],
+      [
+        "130:structured:100006",
+        "130:regular:19"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q057",
+    "category": "comparison",
+    "question": "Что до начала года планируют классный руководитель и социальный педагог по приложению 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100002",
+        "130:regular:17"
+      ],
+      [
+        "130:structured:100003",
+        "130:regular:17",
+        "130:regular:18"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q058",
+    "category": "comparison",
+    "question": "Какие документы в течение года ведут социальный педагог в НОБД и школьный психолог?",
+    "evidence_groups": [
+      [
+        "130:structured:100003",
+        "130:regular:18"
+      ],
+      [
+        "130:structured:100004",
+        "130:regular:18"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q059",
+    "category": "comparison",
+    "question": "Какие документы ежедневно ведет предметник и какие по итогам четверти ведет классный руководитель по приложению 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100001",
+        "130:regular:16"
+      ],
+      [
+        "130:structured:100002",
+        "130:regular:17"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q060",
+    "category": "comparison",
+    "question": "Какие документы в ПМПК ведет регистратор и какие заполняют специалисты?",
+    "evidence_groups": [
+      [
+        "130:structured:100007",
+        "130:regular:21"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q061",
+    "category": "comparison",
+    "question": "Какие программы составляют специалисты КППК и какой индивидуальный план составляют в аутизм-центре?",
+    "evidence_groups": [
+      [
+        "130:structured:100008",
+        "130:regular:21"
+      ],
+      [
+        "130:structured:100009",
+        "130:regular:21",
+        "130:regular:22"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q062",
+    "category": "comparison",
+    "question": "Кто ведет карту развития ребенка в ПМПК и кто ведет ее в аутизм-центре по приложению 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100007",
+        "130:regular:21"
+      ],
+      [
+        "130:structured:100009",
+        "130:regular:22"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q063",
+    "category": "comparison",
+    "question": "Чем отличаются сроки составления КСП и КТП школьного учителя?",
+    "evidence_groups": [
+      [
+        "130:structured:100001",
+        "130:regular:16"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q064",
+    "category": "comparison",
+    "question": "Кто ведет личные дела учеников в 1–4 и 5–11 классах согласно примечанию к форме?",
+    "evidence_groups": [
+      [
+        "130:regular:34"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q065",
+    "category": "comparison",
+    "question": "Как отличаются сроки составления перспективного плана и циклограммы дошкольного педагога?",
+    "evidence_groups": [
+      [
+        "130:regular:5"
+      ],
+      [
+        "130:regular:6"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q066",
+    "category": "comparison",
+    "question": "Кто разрабатывает план воспитательной работы школы и кто его утверждает по пунктам 5 и 6 приложения 3?",
+    "evidence_groups": [
+      [
+        "130:structured:100005",
+        "130:regular:18"
+      ],
+      [
+        "130:structured:100006",
+        "130:regular:19"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q067",
+    "category": "general",
+    "question": "Какое приложение приказа 130 содержит перечень обязательных документов среднего и специального образования?",
+    "evidence_groups": [
+      [
+        "130:regular:1",
+        "130:regular:15"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q068",
+    "category": "general",
+    "question": "Какое приложение содержит формы документов среднего и специального образования?",
+    "evidence_groups": [
+      [
+        "130:regular:1",
+        "130:regular:22"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q069",
+    "category": "general",
+    "question": "Какое приложение содержит перечень документов дошкольного образования?",
+    "evidence_groups": [
+      [
+        "130:regular:1",
+        "130:regular:4",
+        "130:regular:5"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q070",
+    "category": "general",
+    "question": "Какое приложение содержит формы документов дошкольного образования?",
+    "evidence_groups": [
+      [
+        "130:regular:1",
+        "130:regular:6",
+        "130:regular:7"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q071",
+    "category": "general",
+    "question": "Какое приложение содержит перечень документов дополнительного образования?",
+    "evidence_groups": [
+      [
+        "130:regular:1",
+        "130:regular:88"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q072",
+    "category": "general",
+    "question": "Какое приложение содержит формы документов дополнительного образования?",
+    "evidence_groups": [
+      [
+        "130:regular:1",
+        "130:regular:2",
+        "130:regular:90"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q073",
+    "category": "general",
+    "question": "Какое приложение содержит перечень документов технического и профессионального образования?",
+    "evidence_groups": [
+      [
+        "130:regular:2",
+        "130:regular:94"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q074",
+    "category": "general",
+    "question": "Какое приложение содержит формы документов технического и профессионального образования?",
+    "evidence_groups": [
+      [
+        "130:regular:2",
+        "130:regular:99"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q075",
+    "category": "general",
+    "question": "Требуется ли бумажный экземпляр при электронном ведении документов по общему правилу приложения 3?",
+    "evidence_groups": [
+      [
+        "130:regular:16",
+        "130:structured:100001",
+        "130:structured:100002",
+        "130:structured:100003",
+        "130:structured:100004",
+        "130:structured:100005",
+        "130:structured:100006",
+        "130:structured:100007",
+        "130:structured:100008",
+        "130:structured:100009"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q076",
+    "category": "general",
+    "question": "Чему приравнивается ЭЦП при ведении документов согласно общему положению приложения 3?",
+    "evidence_groups": [
+      [
+        "130:regular:16",
+        "130:structured:100001",
+        "130:structured:100002",
+        "130:structured:100003",
+        "130:structured:100004",
+        "130:structured:100005",
+        "130:structured:100006",
+        "130:structured:100007",
+        "130:structured:100008",
+        "130:structured:100009"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q077",
+    "category": "general",
+    "question": "Через сколько календарных дней после первого официального опубликования вводится в действие сам приказ 130?",
+    "evidence_groups": [
+      [
+        "130:regular:4"
+      ]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "Q078",
+    "category": "general",
+    "question": "На кого возложен контроль за исполнением приказа 130 в его распорядительной части?",
+    "evidence_groups": [
+      [
+        "130:regular:4"
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "Q079",
+    "category": "out_of_domain",
+    "question": "Какова столица Франции?",
+    "evidence_groups": [],
+    "split": "holdout"
+  },
+  {
+    "id": "Q080",
+    "category": "out_of_domain",
+    "question": "Как настроить сервер PostgreSQL на Ubuntu?",
+    "evidence_groups": [],
+    "split": "holdout"
+  },
+  {
+    "id": "Q081",
+    "category": "out_of_domain",
+    "question": "Сколько стоит билет на самолет в Стамбул?",
+    "evidence_groups": [],
+    "split": "development"
+  },
+  {
+    "id": "Q082",
+    "category": "out_of_domain",
+    "question": "Как приготовить борщ?",
+    "evidence_groups": [],
+    "split": "development"
+  },
+  {
+    "id": "Q083",
+    "category": "out_of_domain",
+    "question": "Какой прогноз погоды завтра в Щучинске?",
+    "evidence_groups": [],
+    "split": "development"
+  },
+  {
+    "id": "Q084",
+    "category": "out_of_domain",
+    "question": "Как поменять колесо автомобиля?",
+    "evidence_groups": [],
+    "split": "development"
+  },
+  {
+    "id": "Q085",
+    "category": "out_of_domain",
+    "question": "Каков размер минимальной заработной платы учителя в Казахстане?",
+    "evidence_groups": [],
+    "split": "development"
+  },
+  {
+    "id": "Q086",
+    "category": "out_of_domain",
+    "question": "Как подать заявление на пенсионные выплаты?",
+    "evidence_groups": [],
+    "split": "holdout"
+  },
+  {
+    "id": "Q087",
+    "category": "out_of_domain",
+    "question": "Какие темы по математике нужно пройти в седьмом классе по приказу 399?",
+    "evidence_groups": [],
+    "split": "development"
+  },
+  {
+    "id": "Q088",
+    "category": "out_of_domain",
+    "question": "Какова ставка НДС для образовательных организаций?",
+    "evidence_groups": [],
+    "split": "holdout"
+  },
+  {
+    "id": "Q089",
+    "category": "out_of_domain",
+    "question": "Как получить визу в Великобританию?",
+    "evidence_groups": [],
+    "split": "development"
+  },
+  {
+    "id": "Q090",
+    "category": "out_of_domain",
+    "question": "Какой курс доллара к тенге сегодня?",
+    "evidence_groups": [],
+    "split": "development"
+  }
+]
