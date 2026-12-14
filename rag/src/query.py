@@ -1,3 +1,5 @@
+"""Domain-specific query expansion and role detection."""
+
 import re
 
 
@@ -9,7 +11,71 @@ ABBREVIATIONS = {
     "ООП": "особые образовательные потребности",
     "ТУП": "типовой учебный план",
     "НОБД": "Национальная образовательная база данных",
-    "ЭЦП": "электронная цифровая подпись"
+    "ЭЦП": "электронная цифровая подпись",
+    "ПМПК": "психолого-медико-педагогическая консультация",
+    "КППК": "кабинет психолого-педагогической коррекции",
+    "ВШК": "внутришкольный контроль",
+    "РУП": "рабочий учебный план",
+    "ТиПО": "техническое и профессиональное образование",
+    "ОД": "организованная деятельность",
+}
+
+
+ROLE_PATTERNS = {
+    "В психолого-медико-педагогической консультации": (
+        r"\bпмпк\b|"
+        r"психолого[-\s]+медико[-\s]+педагогическ"
+        r"\w*\s+консультац\w*"
+    ),
+
+    "В кабинетах психолого-педагогической коррекции "
+    "и реабилитационных центрах специалисты": (
+        r"\bкппк\b|"
+        r"психолого[-\s]+педагогическ\w*\s+коррекц\w*|"
+        r"реабилитационн\w*\s+центр\w*"
+    ),
+
+    "В аутизм-центрах специалисты": (
+        r"аутизм[-\s]*центр\w*|"
+        r"центр\w*\s+аутизм\w*"
+    ),
+
+    "Заместитель руководителя (директора) по направлениям "
+    "деятельности (учебной, воспитательной, "
+    "по профильному обучению, по цифровым технологиям)": (
+        r"заместител\w*\s+(?:директор|руководител)\w*|"
+        r"\bзавуч\w*\b|"
+        r"\bзамдиректор\w*\b|"
+        r"\bзам\.?\s+директор\w*"
+    ),
+
+    "Классный руководитель": (
+        r"классн\w*\s+руководител\w*|"
+        r"классн\w*\s+руководств\w*|"
+        r"\bклассрук\w*\b"
+    ),
+
+    "Социальный педагог": (
+        r"социальн\w*\s+педагог\w*|"
+        r"\bсоцпедагог\w*\b"
+    ),
+
+    "Педагог-психолог": (
+        r"\bпедагог\w*[-\s]+психолог\w*\b|"
+        r"\bпсихолог\w*\b"
+    ),
+
+    "Руководитель (директор)": (
+        r"\bдиректор\w*\b|"
+        r"\bруководител\w*\s+"
+        r"(?:школ|организац)\w*"
+    ),
+
+    "Педагоги всех учебных предметов": (
+        r"\bучител\w*\b|"
+        r"\bпредметник\w*\b|"
+        r"педагог\w*\s+всех\s+учебных\s+предметов"
+    ),
 }
 
 
@@ -18,38 +84,36 @@ def expand_query(question: str) -> str:
 
     for abbreviation, meaning in ABBREVIATIONS.items():
         expanded = re.sub(
-            rf"\b{abbreviation}\b",
-            f"{abbreviation} ({meaning})",
+            rf"\b{re.escape(abbreviation)}\b",
+            lambda match: f"{match.group(0)} ({meaning})",
             expanded,
-            flags=re.IGNORECASE
+            flags=re.IGNORECASE,
         )
 
     return expanded
 
 
-ROLE_PATTERNS = {
-    "Классный руководитель":
-        r"классн\w*\s+руководител\w*",
+def detect_roles(question: str) -> list[str]:
+    remaining = question
+    roles = []
 
-    "Социальный педагог":
-        r"социальн\w*\s+педагог\w*",
+    for role, pattern in ROLE_PATTERNS.items():
+        if re.search(pattern, remaining, re.IGNORECASE):
+            roles.append(role)
 
-    "Педагог-психолог":
-        r"психолог\w*",
+            # Prevent overlapping role matches.
+            remaining = re.sub(
+                pattern,
+                " ",
+                remaining,
+                flags=re.IGNORECASE,
+            )
 
-    "Педагоги всех учебных предметов":
-        r"учител\w*|предметник\w*"
-}
+    return roles
 
 
 def detect_role(question: str) -> str | None:
-    matches = [
-        role
-        for role, pattern in ROLE_PATTERNS.items()
-        if re.search(pattern, question, re.IGNORECASE)
-    ]
+    """Backward-compatible single-role detection."""
+    roles = detect_roles(question)
 
-    if len(matches) == 1:
-        return matches[0]
-
-    return None
+    return roles[0] if len(roles) == 1 else None

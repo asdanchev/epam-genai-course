@@ -247,3 +247,86 @@ using the same development dataset and metrics.
 
 The holdout dataset will remain reserved
 for final comparative evaluation.
+
+### Iteration 2 — Advanced Query Routing
+
+Date: 2026-12-14
+Version: v2.2
+
+#### Implemented Changes
+
+- Extended professional role detection from
+  four to nine categories.
+- Added multi-role query detection.
+- Introduced priority-based pattern matching
+  to prevent overlapping role classifications.
+- Extended abbreviation expansion from
+  eight to fourteen entries.
+- Replaced hard role filtering with soft
+  metadata-aware ranking.
+- Increased semantic candidate pool from
+  10 to 20 documents.
+- Reduced structured chunk bonus to 0.02.
+- Introduced matching-role bonus of 0.15.
+
+The corpus, embedding model, evaluation dataset,
+and final retrieval limit remained unchanged.
+
+#### Automated Tests
+
+26 unit tests passed.
+
+#### Evaluation Results
+
+| Metric | Baseline | Enhanced v2.2 | Relative change |
+|---|---:|---:|---:|
+| Evidence Recall@5 | 0.7404 | 0.8750 | +18.18% |
+| MRR@5 | 0.6330 | 0.7535 | +19.04% |
+| Precision@5 | 0.2154 | 0.2731 | +26.79% |
+| Complete Evidence Rate | 0.7308 | 0.8654 | +18.42% |
+| Rejection Rate | 0.0000 | 0.0000 | N/A |
+| False Rejection Rate | 0.0000 | 0.0000 | Unchanged |
+| Mean latency (ms) | 339.7228 | 322.1044 | -5.19% |
+| Median latency (ms) | 293.7766 | 301.6864 | +2.69% |
+
+#### Qualitative Analysis
+
+The enhanced role detection corrected failures
+involving PMPC, correction centers, school
+directors, and school psychologists.
+
+Complete evidence retrieval increased from
+38 to 45 answerable questions out of 52.
+
+The number of complete retrieval failures
+decreased from 13 to 6.
+
+Query Q024 showed a ranking regression,
+demonstrating that role-based ranking does
+not improve every query.
+
+Remaining failures involve specific document
+requirements, appendix identification,
+preschool regulations, and legal effective dates.
+
+The system still retrieves irrelevant context
+for out-of-domain questions.
+
+The 30% primary metric improvement target
+has not yet been achieved.
+
+Latency measurements are based on single runs
+and do not establish a reliable speed improvement.
+
+#### Conclusion
+
+Advanced query routing provides measurable
+retrieval improvements without replacing
+the embedding model or expanding the corpus.
+
+The next iteration will investigate hybrid
+semantic and lexical retrieval using
+Reciprocal Rank Fusion.
+
+Detailed results:
+results/enhanced_v22_dev_k5.json

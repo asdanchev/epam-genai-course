@@ -1,3 +1,4 @@
+from src.query import detect_roles
 from src.embeddings import EmbeddingClient
 from src.database import DatabaseClient
 from src.llm import LLMClient
@@ -11,46 +12,58 @@ class RAGEngine:
         self.llm = LLMClient()
 
     def retrieve(self, question, top_k=5):
+        if top_k <= 0:
+            raise ValueError("top_k must be positive")
+
         expanded = expand_query(question)
         vector = self.embeddings.embed(expanded)
+        roles = detect_roles(question)
 
-        role = detect_role(question)
+        candidate_limit = max(top_k * 4, 20)
 
-        if role:
-            filtered = self.db.search_by_role(
+        candidates = {}
+
+        for doc in self.db.search(
+            vector,
+            limit=candidate_limit,
+        ):
+            candidates[doc["id"]] = doc
+
+        for doc in self.db.search_structured(
+            vector,
+            limit=candidate_limit,
+        ):
+            candidates[doc["id"]] = doc
+
+        for role in roles:
+            for doc in self.db.search_by_role(
                 vector,
                 role,
-                limit=top_k
-            )
+                limit=top_k,
+            ):
+                candidates[doc["id"]] = doc
 
-            if filtered:
-                return filtered
-
-        regular = self.db.search(vector, limit=top_k * 2)
-        structured = self.db.search_structured(
-            vector, limit=top_k
-        )
-
-        candidates = {
-            doc["id"]: doc
-            for doc in regular + structured
-        }
+        ranked = []
 
         for doc in candidates.values():
             metadata = doc["metadata"]
 
-            boost = (
-                0.05
-                if metadata.get("chunking_strategy") == "structured"
-                else 0.0
-            )
+            score = float(doc["similarity"])
 
-            doc["ranking_score"] = doc["similarity"] + boost
+            if metadata.get("chunking_strategy") == "structured":
+                score += 0.02
 
-        ranked = sorted(
-            candidates.values(),
+            if metadata.get("role") in roles:
+                score += 0.15
+
+            ranked.append({
+                **doc,
+                "ranking_score": score,
+            })
+
+        ranked.sort(
             key=lambda doc: doc["ranking_score"],
-            reverse=True
+            reverse=True,
         )
 
         return ranked[:top_k]
