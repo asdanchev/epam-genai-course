@@ -1,0 +1,2119 @@
+{
+  "experiment": "enhanced-v2.4-adaptive",
+  "timestamp": "2026-12-14T11:02:38.872193+00:00",
+  "split": "development",
+  "top_k": 5,
+  "embedding_model": "text-embedding-3-small",
+  "corpus_sha256": "f16fa3ef0705b715f7ad36e74a8b1e98f9e2f371309b15ef7196572414cdacc4",
+  "dataset_sha256": "bcd597fbf5a897348cb12e0c780ff8cf502be8e3f26a8a80ea3d466d587a0925",
+  "summary": {
+    "total": 60,
+    "answerable": 52,
+    "unanswerable": 8,
+    "recall": 0.9807692307692307,
+    "mrr": 0.8701923076923077,
+    "precision": 0.3730769230769231,
+    "complete_evidence": 0.9807692307692307,
+    "rejection_rate": 0.75,
+    "false_rejection_rate": 0,
+    "mean_latency_ms": 393.93086320875835,
+    "median_latency_ms": 361.0734165413305
+  },
+  "by_category": {
+    "direct": {
+      "total": 12,
+      "answerable": 12,
+      "unanswerable": 0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "precision": 0.43333333333333335,
+      "complete_evidence": 1,
+      "rejection_rate": null,
+      "false_rejection_rate": 0,
+      "mean_latency_ms": 439.7298159116569,
+      "median_latency_ms": 372.74945847457275
+    },
+    "paraphrase": {
+      "total": 12,
+      "answerable": 12,
+      "unanswerable": 0,
+      "recall": 1.0,
+      "mrr": 0.9166666666666666,
+      "precision": 0.35000000000000003,
+      "complete_evidence": 1,
+      "rejection_rate": null,
+      "false_rejection_rate": 0,
+      "mean_latency_ms": 362.3374584227956,
+      "median_latency_ms": 350.59029201511294
+    },
+    "specific": {
+      "total": 12,
+      "answerable": 12,
+      "unanswerable": 0,
+      "recall": 0.9166666666666666,
+      "mrr": 0.7708333333333334,
+      "precision": 0.26666666666666666,
+      "complete_evidence": 0.9166666666666666,
+      "rejection_rate": null,
+      "false_rejection_rate": 0,
+      "mean_latency_ms": 371.5112256856325,
+      "median_latency_ms": 356.670374982059
+    },
+    "comparison": {
+      "total": 8,
+      "answerable": 8,
+      "unanswerable": 0,
+      "recall": 1.0,
+      "mrr": 0.9375,
+      "precision": 0.5,
+      "complete_evidence": 1,
+      "rejection_rate": null,
+      "false_rejection_rate": 0,
+      "mean_latency_ms": 368.30558875226416,
+      "median_latency_ms": 361.47347948281094
+    },
+    "general": {
+      "total": 8,
+      "answerable": 8,
+      "unanswerable": 0,
+      "recall": 1.0,
+      "mrr": 0.6875,
+      "precision": 0.35000000000000003,
+      "complete_evidence": 1,
+      "rejection_rate": null,
+      "false_rejection_rate": 0,
+      "mean_latency_ms": 428.8942342682276,
+      "median_latency_ms": 384.79583349544555
+    },
+    "out_of_domain": {
+      "total": 8,
+      "answerable": 0,
+      "unanswerable": 8,
+      "recall": null,
+      "mrr": null,
+      "precision": null,
+      "complete_evidence": null,
+      "rejection_rate": 0.75,
+      "false_rejection_rate": null,
+      "mean_latency_ms": 396.9139010150684,
+      "median_latency_ms": 359.21799956122413
+    }
+  },
+  "results": [
+    {
+      "id": "Q001",
+      "question": "Какие ежедневные документы ведет учитель общеобразовательной школы?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100001",
+          "130:regular:16"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100001",
+        "130:regular:17",
+        "130:regular:94",
+        "130:regular:18",
+        "130:regular:16"
+      ],
+      "similarities": [
+        0.641909971138925,
+        0.6589496536317464,
+        0.5909567599404816,
+        0.6310642222815158,
+        0.6799555568873326
+      ],
+      "latency_ms": 637.6492080744356,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q002",
+      "question": "Что учитель делает по итогам каждой четверти согласно приложению 3?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100001",
+          "130:regular:17",
+          "130:regular:28"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100001",
+        "130:structured:100002",
+        "130:regular:17",
+        "130:regular:101",
+        "130:regular:28"
+      ],
+      "similarities": [
+        0.5630774212575123,
+        0.4720475154357776,
+        0.5285607017593155,
+        0.5048109888783301,
+        0.4832786339273667
+      ],
+      "latency_ms": 725.6740410812199,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.6,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q006",
+      "question": "Какие сведения ведет социальный педагог в ЦС НОБД в течение года?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100003",
+          "130:regular:18"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100003",
+        "130:regular:18",
+        "130:regular:36",
+        "130:regular:17",
+        "130:regular:30"
+      ],
+      "similarities": [
+        0.5755950534996049,
+        0.5783889339505698,
+        0.5581942933813716,
+        0.5264308865678239,
+        0.4993808356784004
+      ],
+      "latency_ms": 373.31837497185916,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q008",
+      "question": "Какой журнал ведет педагог-психолог в течение учебного года?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100004",
+          "130:regular:18"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100004",
+        "130:regular:18",
+        "130:regular:36",
+        "130:regular:103",
+        "130:regular:95"
+      ],
+      "similarities": [
+        0.6085573707297129,
+        0.5614773438287736,
+        0.5444998464912255,
+        0.5673081999218409,
+        0.517421497677594
+      ],
+      "latency_ms": 372.18054197728634,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q009",
+      "question": "Какие документы заместитель директора школы готовит до начала учебного года согласно пункту 5?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100005",
+          "130:regular:18"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100005",
+        "130:regular:18",
+        "130:regular:19",
+        "130:regular:96",
+        "130:regular:17"
+      ],
+      "similarities": [
+        0.6822146780187344,
+        0.6509753179606949,
+        0.654947009168204,
+        0.5880396941775735,
+        0.6204760786177654
+      ],
+      "latency_ms": 364.5297079347074,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q011",
+      "question": "Какие планы директор школы утверждает до начала учебного года согласно пункту 6?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100006",
+          "130:regular:19"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100006",
+        "130:regular:19",
+        "130:structured:100005",
+        "130:regular:18",
+        "130:regular:96"
+      ],
+      "similarities": [
+        0.48706939047674125,
+        0.6119760609270957,
+        0.5940621834729674,
+        0.5802362138517387,
+        0.5639646716045061
+      ],
+      "latency_ms": 361.2529169768095,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q012",
+      "question": "Когда руководитель школы утверждает рабочие учебные планы?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100006",
+          "130:regular:19"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100006",
+        "130:regular:19",
+        "130:regular:17",
+        "130:structured:100005",
+        "130:regular:18"
+      ],
+      "similarities": [
+        0.43469740872851403,
+        0.5479210116095825,
+        0.5567778187888112,
+        0.5217840310510244,
+        0.5195263944142399
+      ],
+      "latency_ms": 507.37424998078495,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q013",
+      "question": "Какой журнал ведет регистратор психолого-медико-педагогической консультации?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100007",
+          "130:regular:21"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100007",
+        "130:regular:61",
+        "130:regular:103",
+        "130:regular:76",
+        "130:regular:21"
+      ],
+      "similarities": [
+        0.5851503967723445,
+        0.5391598393293006,
+        0.5413439222396226,
+        0.5076993528285987,
+        0.4492716949685154
+      ],
+      "latency_ms": 347.4814159562811,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q014",
+      "question": "Какой документ заполняют специалисты и педагоги психолого-медико-педагогической консультации согласно пункту 7?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100007",
+          "130:regular:21"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100007",
+        "130:regular:21",
+        "130:structured:100009",
+        "130:structured:100008",
+        "130:regular:61"
+      ],
+      "similarities": [
+        0.7072339324192293,
+        0.6234494943598066,
+        0.6222709814947197,
+        0.6512294202480017,
+        0.6297214732336262
+      ],
+      "latency_ms": 366.43708392512053,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q015",
+      "question": "Какие две программы разрабатывают специалисты кабинета психолого-педагогической коррекции?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100008",
+          "130:regular:21"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100008",
+        "130:regular:70",
+        "130:regular:21",
+        "130:regular:69",
+        "130:regular:66"
+      ],
+      "similarities": [
+        0.570921509961492,
+        0.5387159679682973,
+        0.4587366889335722,
+        0.48957584635917484,
+        0.4442223460141924
+      ],
+      "latency_ms": 477.082125027664,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q017",
+      "question": "Какие планы разрабатывают специалисты аутизм-центра согласно пункту 9?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100009",
+          "130:regular:21",
+          "130:regular:22"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100009",
+        "130:regular:21",
+        "130:structured:100008",
+        "130:regular:22",
+        "130:regular:71"
+      ],
+      "similarities": [
+        0.6740831977008189,
+        0.5090048230260833,
+        0.49116457962587656,
+        0.36544756022268343,
+        0.41378821516789643
+      ],
+      "latency_ms": 374.0202080225572,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.6,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q018",
+      "question": "Для кого специалисты аутизм-центра составляют рекомендации?",
+      "category": "direct",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100009",
+          "130:regular:22",
+          "130:regular:87"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100009",
+        "130:regular:21",
+        "130:structured:100008",
+        "130:regular:22",
+        "130:regular:75"
+      ],
+      "similarities": [
+        0.640885110557589,
+        0.4803370055617645,
+        0.43342343643936454,
+        0.3694685634993724,
+        0.4313080461212707
+      ],
+      "latency_ms": 369.7579170111567,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q019",
+      "question": "Нужно ли предметнику готовить КСП каждый день по расписанию?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100001",
+          "130:regular:16"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100001",
+        "130:regular:16",
+        "130:regular:93",
+        "130:regular:17",
+        "130:regular:89"
+      ],
+      "similarities": [
+        0.49405756497989817,
+        0.513969082478365,
+        0.45982464534599066,
+        0.5401100868962958,
+        0.4487808489709978
+      ],
+      "latency_ms": 379.8504580045119,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q021",
+      "question": "Что кл. руководитель должен подготовить еще до первого учебного дня?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100002",
+          "130:regular:17"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:16",
+        "130:structured:100002",
+        "130:regular:93",
+        "130:regular:96",
+        "130:regular:29"
+      ],
+      "similarities": [
+        0.5469736944422626,
+        0.5345962028827499,
+        0.4769470554305044,
+        0.48190131391867763,
+        0.4680542717436249
+      ],
+      "latency_ms": 344.78262497577816,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.5,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q024",
+      "question": "Кто в школе вносит сведения о школьниках в НОБД по пункту 3?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100003",
+          "130:regular:18"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100003",
+        "130:regular:18",
+        "130:regular:48",
+        "130:regular:17",
+        "130:regular:46"
+      ],
+      "similarities": [
+        0.4748047774629083,
+        0.46068395698261877,
+        0.49855590872048106,
+        0.4514590732215362,
+        0.4848609646512785
+      ],
+      "latency_ms": 460.8442080207169,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q025",
+      "question": "Как фиксировать консультации школьного психолога в течение года?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100004",
+          "130:regular:18"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100004",
+        "130:regular:18",
+        "130:regular:36",
+        "130:regular:66",
+        "130:regular:62"
+      ],
+      "similarities": [
+        0.5385887019855676,
+        0.5178380355389223,
+        0.5215784262532389,
+        0.5209916691036329,
+        0.5125328249367641
+      ],
+      "latency_ms": 421.9401250593364,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q026",
+      "question": "Когда должен быть готов годовой рабочий план психологической службы школы по пункту 4?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100004",
+          "130:regular:18"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:18",
+        "130:regular:36",
+        "130:structured:100004",
+        "130:regular:19",
+        "130:structured:100005"
+      ],
+      "similarities": [
+        0.5822843127251435,
+        0.5248490821274547,
+        0.5598965299061858,
+        0.5099058984812443,
+        0.4857656046433809
+      ],
+      "latency_ms": 347.1574590075761,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q029",
+      "question": "На ком лежит утверждение плана ВШК до начала учебного года?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100006",
+          "130:regular:19"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:41",
+        "130:regular:19",
+        "130:regular:17",
+        "130:structured:100005",
+        "130:structured:100006"
+      ],
+      "similarities": [
+        0.5086803250707617,
+        0.5242307777646851,
+        0.5521409130216415,
+        0.4699652936818367,
+        0.4378007393393242
+      ],
+      "latency_ms": 327.5090840179473,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.5,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q030",
+      "question": "Должен ли глава школы утвердить план воспитательной работы перед началом года?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100006",
+          "130:regular:19"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:19",
+        "130:regular:18",
+        "130:structured:100005",
+        "130:regular:37",
+        "130:regular:17"
+      ],
+      "similarities": [
+        0.6381076711226593,
+        0.6170525867718317,
+        0.578857821425655,
+        0.5759766026530264,
+        0.619699152635325
+      ],
+      "latency_ms": 363.0824580322951,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q031",
+      "question": "Что ведет сотрудник регистратуры ПМПК для записи детей заранее?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100007",
+          "130:regular:21"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100007",
+        "130:regular:66",
+        "130:regular:61",
+        "130:regular:72",
+        "130:regular:21"
+      ],
+      "similarities": [
+        0.6836493318087826,
+        0.6573378332935993,
+        0.592712872268318,
+        0.5983888254545189,
+        0.5496121160383979
+      ],
+      "latency_ms": 336.52158395852894,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q032",
+      "question": "Как называется карта, которую оформляют педагоги ПМПК по перечню обязательных документов?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100007",
+          "130:regular:21"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100007",
+        "130:regular:66",
+        "130:regular:67",
+        "130:regular:72",
+        "130:regular:62"
+      ],
+      "similarities": [
+        0.608100832408758,
+        0.6784554688332037,
+        0.646658870987845,
+        0.6195474419130031,
+        0.6185102489223094
+      ],
+      "latency_ms": 380.96099998801947,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q033",
+      "question": "Какие развивающие программы нужны специалистам КППК по пункту 8?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100008",
+          "130:regular:21"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100008",
+        "130:regular:21",
+        "130:regular:70",
+        "130:regular:69",
+        "130:regular:66"
+      ],
+      "similarities": [
+        0.6597643907696576,
+        0.5679459992212984,
+        0.6234547085580138,
+        0.5790568180853867,
+        0.5478243984668938
+      ],
+      "latency_ms": 332.9276660224423,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q035",
+      "question": "Кто обязан отслеживать прогресс ребенка в аутизм-центре по пункту 9?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100009",
+          "130:regular:22"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100009",
+        "130:regular:21",
+        "130:regular:73",
+        "130:structured:100008",
+        "130:regular:74"
+      ],
+      "similarities": [
+        0.6777680950129581,
+        0.6021887839042458,
+        0.5125239538589058,
+        0.5484513248272258,
+        0.5490431973723126
+      ],
+      "latency_ms": 354.02312502264977,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q036",
+      "question": "Как называется индивидуальная программа ранней помощи в аутизм-центрах?",
+      "category": "paraphrase",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100009",
+          "130:regular:21",
+          "130:regular:22",
+          "130:regular:86"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100009",
+        "130:regular:71",
+        "130:regular:86",
+        "130:regular:21",
+        "130:regular:76"
+      ],
+      "similarities": [
+        0.5863091209565503,
+        0.5200993022775658,
+        0.4959547102349421,
+        0.4496389031314193,
+        0.47120240128480373
+      ],
+      "latency_ms": 298.44970896374434,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.6,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q038",
+      "question": "Какой максимальный процент СОР и СОЧ указан в форме классного журнала 5–11 классов?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:23",
+          "130:regular:24"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:23",
+        "130:regular:28",
+        "130:regular:24",
+        "130:regular:29",
+        "130:structured:100001"
+      ],
+      "similarities": [
+        0.518796954981713,
+        0.506888338227675,
+        0.48380605346179006,
+        0.4813693427017208,
+        0.37451211584522226
+      ],
+      "latency_ms": 333.7475409498438,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q039",
+      "question": "Как часто составляется циклограмма в дошкольной организации?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:6"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:9",
+        "130:regular:8",
+        "130:regular:10",
+        "130:regular:11",
+        "130:regular:92"
+      ],
+      "similarities": [
+        0.5404717820299906,
+        0.475788662854565,
+        0.4941790466364643,
+        0.4070162355220257,
+        0.3904871564690373
+      ],
+      "latency_ms": 341.0123339854181,
+      "metrics": {
+        "answerable": true,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "precision": 0.0,
+        "complete_evidence": false,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q041",
+      "question": "Сколько лет после окончания школы хранится личное дело обучающегося?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:34"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:34",
+        "130:regular:35",
+        "130:regular:48",
+        "130:regular:46",
+        "130:regular:45"
+      ],
+      "similarities": [
+        0.5824147549719253,
+        0.4033337394802705,
+        0.43256708890029527,
+        0.39929302797184874,
+        0.3924864586839305
+      ],
+      "latency_ms": 356.6843749722466,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q043",
+      "question": "Сколько журналов консультаций ведется при наличии нескольких школьных психологов?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:36"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100004",
+        "130:regular:36",
+        "130:structured:100007",
+        "130:regular:61",
+        "130:regular:66"
+      ],
+      "similarities": [
+        0.400070422911609,
+        0.4352865629224023,
+        0.4805664795606517,
+        0.4506708493008438,
+        0.3846800187223117
+      ],
+      "latency_ms": 528.3295840490609,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.5,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q045",
+      "question": "На основании каких документов производят записи в журнале замещенных уроков?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:44"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:44",
+        "130:regular:106",
+        "130:regular:111",
+        "130:regular:43",
+        "130:regular:101"
+      ],
+      "similarities": [
+        0.6317654918867464,
+        0.595386537901748,
+        0.6435221113486642,
+        0.5275128157839205,
+        0.5890831309849526
+      ],
+      "latency_ms": 335.7180410530418,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q046",
+      "question": "Кто расписывается в журнале после проведенного в порядке замены урока?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:44",
+          "130:regular:45"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:44",
+        "130:regular:104",
+        "130:regular:45",
+        "130:regular:111",
+        "130:regular:101"
+      ],
+      "similarities": [
+        0.5738783974842733,
+        0.48340847160691525,
+        0.4769476723428514,
+        0.5038744581409572,
+        0.48538954728117867
+      ],
+      "latency_ms": 357.2195410961285,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q048",
+      "question": "Как записывают в алфавитную книгу вернувшегося после оформленного выбытия ученика?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:46"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:46",
+        "130:regular:34",
+        "130:regular:56",
+        "130:regular:48",
+        "130:regular:45"
+      ],
+      "similarities": [
+        0.6196668735734008,
+        0.4928031236358481,
+        0.5080846043807872,
+        0.510437530280169,
+        0.46826373588791625
+      ],
+      "latency_ms": 357.6999590732157,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q049",
+      "question": "Кто заполняет книгу учета выбывших и прибывших обучающихся?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:48"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:48",
+        "130:regular:46",
+        "130:structured:100005",
+        "130:regular:19",
+        "130:regular:95"
+      ],
+      "similarities": [
+        0.5755421812995023,
+        0.5776783004853473,
+        0.5082633216351496,
+        0.4960784439134476,
+        0.5478934968849524
+      ],
+      "latency_ms": 349.62062491104007,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q051",
+      "question": "Куда сдают остаток чистых и испорченных бланков аттестатов основной средней школы?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:52",
+          "130:regular:53"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:56",
+        "130:regular:53",
+        "130:regular:52",
+        "130:regular:55",
+        "130:regular:51"
+      ],
+      "similarities": [
+        0.5700687273976501,
+        0.6264404788972451,
+        0.5041278856302168,
+        0.5318693679022599,
+        0.4917498005591845
+      ],
+      "latency_ms": 435.71233307011425,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.5,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q052",
+      "question": "Кто заверяет выгруженный годовой табель успеваемости и чем?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:31",
+          "130:regular:33"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:31",
+        "130:regular:60",
+        "130:regular:32",
+        "130:regular:129",
+        "130:structured:100005"
+      ],
+      "similarities": [
+        0.32378271137536374,
+        0.3360841348274026,
+        0.313105860576369,
+        0.3990333733399498,
+        0.3083935719838047
+      ],
+      "latency_ms": 356.6563749918714,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q053",
+      "question": "Какой документ строгой отчетности обязателен для каждого педагога согласно примечанию к форме классного журнала?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:23",
+          "130:regular:24"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:111",
+        "130:regular:105",
+        "130:structured:100001",
+        "130:regular:23",
+        "130:regular:24"
+      ],
+      "similarities": [
+        0.6543796557364785,
+        0.6420037287456312,
+        0.6251532992608437,
+        0.6133374468329629,
+        0.616381661698318
+      ],
+      "latency_ms": 347.87991701159626,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.25,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q054",
+      "question": "Каковы границы высокого, среднего и низкого уровня знаний в форме анализа СОР и СОЧ?",
+      "category": "specific",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:28",
+          "130:regular:29"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:28",
+        "130:regular:29",
+        "130:regular:24",
+        "130:regular:23",
+        "130:structured:100001"
+      ],
+      "similarities": [
+        0.5300977472862201,
+        0.4452670217022734,
+        0.382883389010481,
+        0.3630267750980667,
+        0.30854904925489834
+      ],
+      "latency_ms": 357.85408306401223,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q056",
+      "question": "Кто готовит рабочий учебный план школы и кто утверждает его?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100005",
+          "130:regular:18"
+        ],
+        [
+          "130:structured:100006",
+          "130:regular:19"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:19",
+        "130:structured:100005",
+        "130:regular:18",
+        "130:structured:100006",
+        "130:regular:41"
+      ],
+      "similarities": [
+        0.530020645255379,
+        0.4818783252603954,
+        0.486714239622266,
+        0.43684857021478996,
+        0.5029082249024736
+      ],
+      "latency_ms": 341.031959047541,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.8,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q059",
+      "question": "Какие документы ежедневно ведет предметник и какие по итогам четверти ведет классный руководитель по приложению 3?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100001",
+          "130:regular:16"
+        ],
+        [
+          "130:structured:100002",
+          "130:regular:17"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100002",
+        "130:structured:100001",
+        "130:regular:17",
+        "130:regular:16",
+        "130:regular:24"
+      ],
+      "similarities": [
+        0.6322464476501916,
+        0.6142108306069317,
+        0.6066312892931126,
+        0.5555883273867722,
+        0.5401089663009551
+      ],
+      "latency_ms": 343.3955420041457,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.8,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q060",
+      "question": "Какие документы в ПМПК ведет регистратор и какие заполняют специалисты?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100007",
+          "130:regular:21"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100007",
+        "130:regular:66",
+        "130:regular:72",
+        "130:regular:67",
+        "130:regular:21"
+      ],
+      "similarities": [
+        0.6819006168205205,
+        0.6805250066397869,
+        0.6363203902812545,
+        0.6097225902319012,
+        0.5746603349950608
+      ],
+      "latency_ms": 382.4483749922365,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q061",
+      "question": "Какие программы составляют специалисты КППК и какой индивидуальный план составляют в аутизм-центре?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100008",
+          "130:regular:21"
+        ],
+        [
+          "130:structured:100009",
+          "130:regular:21",
+          "130:regular:22"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100008",
+        "130:structured:100009",
+        "130:regular:21",
+        "130:regular:71",
+        "130:regular:70"
+      ],
+      "similarities": [
+        0.5479799643134023,
+        0.6726071597126507,
+        0.5540702726848371,
+        0.4806300425453356,
+        0.4728694191812024
+      ],
+      "latency_ms": 369.888584013097,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.6,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q063",
+      "question": "Чем отличаются сроки составления КСП и КТП школьного учителя?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100001",
+          "130:regular:16"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100001",
+        "130:regular:27",
+        "130:regular:16",
+        "130:regular:117",
+        "130:regular:93"
+      ],
+      "similarities": [
+        0.4545745511021406,
+        0.4963226054239478,
+        0.48482219188807707,
+        0.528693107097727,
+        0.48935893942814
+      ],
+      "latency_ms": 353.0583749525249,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q064",
+      "question": "Кто ведет личные дела учеников в 1–4 и 5–11 классах согласно примечанию к форме?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:34"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:34",
+        "130:regular:35",
+        "130:structured:100002",
+        "130:regular:17",
+        "130:structured:100001"
+      ],
+      "similarities": [
+        0.5603306076876846,
+        0.4962793776985909,
+        0.5056317386217892,
+        0.4944504747421321,
+        0.5071884420470907
+      ],
+      "latency_ms": 385.2623749990016,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q065",
+      "question": "Как отличаются сроки составления перспективного плана и циклограммы дошкольного педагога?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:5"
+        ],
+        [
+          "130:regular:6"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:5",
+        "130:regular:6",
+        "130:regular:37",
+        "130:regular:27",
+        "130:regular:8"
+      ],
+      "similarities": [
+        0.5053768057940538,
+        0.4967847942864545,
+        0.5127077826511426,
+        0.493987271387336,
+        0.4776159710702297
+      ],
+      "latency_ms": 331.8752079503611,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q066",
+      "question": "Кто разрабатывает план воспитательной работы школы и кто его утверждает по пунктам 5 и 6 приложения 3?",
+      "category": "comparison",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:structured:100005",
+          "130:regular:18"
+        ],
+        [
+          "130:structured:100006",
+          "130:regular:19"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:37",
+        "130:structured:100005",
+        "130:regular:19",
+        "130:regular:89",
+        "130:regular:17"
+      ],
+      "similarities": [
+        0.6127459689299883,
+        0.5482605419161934,
+        0.5691672767886935,
+        0.5759820290591962,
+        0.5741364018928307
+      ],
+      "latency_ms": 439.4842920592055,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.5,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q069",
+      "question": "Какое приложение содержит перечень документов дошкольного образования?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:1",
+          "130:regular:4",
+          "130:regular:5"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:5",
+        "130:regular:88",
+        "130:regular:93",
+        "130:regular:89",
+        "130:regular:7"
+      ],
+      "similarities": [
+        0.5695994745582603,
+        0.5460921289462082,
+        0.5171276705161053,
+        0.548997170450358,
+        0.5268365576776798
+      ],
+      "latency_ms": 339.5543750375509,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q070",
+      "question": "Какое приложение содержит формы документов дошкольного образования?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:1",
+          "130:regular:6",
+          "130:regular:7"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:5",
+        "130:regular:89",
+        "130:regular:7",
+        "130:regular:11",
+        "130:structured:100005"
+      ],
+      "similarities": [
+        0.543245511611792,
+        0.5522587394276448,
+        0.4948324130896451,
+        0.5062871674695347,
+        0.5206137823541911
+      ],
+      "latency_ms": 333.9043330634013,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.3333333333333333,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q071",
+      "question": "Какое приложение содержит перечень документов дополнительного образования?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:1",
+          "130:regular:88"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:93",
+        "130:regular:88",
+        "130:regular:89",
+        "130:regular:94",
+        "130:structured:100005"
+      ],
+      "similarities": [
+        0.5501190282706562,
+        0.5709736427581397,
+        0.5987822831658502,
+        0.5229361574530841,
+        0.524867454283707
+      ],
+      "latency_ms": 337.6768750604242,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.5,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q072",
+      "question": "Какое приложение содержит формы документов дополнительного образования?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:1",
+          "130:regular:2",
+          "130:regular:90"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:89",
+        "130:regular:88",
+        "130:regular:2",
+        "130:regular:93",
+        "130:regular:90"
+      ],
+      "similarities": [
+        0.5918269706397149,
+        0.5538563813784925,
+        0.5137338139647153,
+        0.4997110897748114,
+        0.5011786135623211
+      ],
+      "latency_ms": 366.9216249836609,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.3333333333333333,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q073",
+      "question": "Какое приложение содержит перечень документов технического и профессионального образования?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:2",
+          "130:regular:94"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:94",
+        "130:regular:99",
+        "130:regular:133",
+        "130:regular:146",
+        "130:structured:100001"
+      ],
+      "similarities": [
+        0.5328449715514315,
+        0.526700903003275,
+        0.5445502838964354,
+        0.5248023517727687,
+        0.509686948116145
+      ],
+      "latency_ms": 548.383790999651,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q074",
+      "question": "Какое приложение содержит формы документов технического и профессионального образования?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:2",
+          "130:regular:99"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:99",
+        "130:regular:2",
+        "130:regular:107",
+        "130:regular:89",
+        "130:regular:94"
+      ],
+      "similarities": [
+        0.5070127104523678,
+        0.49617400507158016,
+        0.5175648405452609,
+        0.5351172029257116,
+        0.5043685617739536
+      ],
+      "latency_ms": 517.5549580017105,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 0.4,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q075",
+      "question": "Требуется ли бумажный экземпляр при электронном ведении документов по общему правилу приложения 3?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:16",
+          "130:structured:100001",
+          "130:structured:100002",
+          "130:structured:100003",
+          "130:structured:100004",
+          "130:structured:100005",
+          "130:structured:100006",
+          "130:structured:100007",
+          "130:structured:100008",
+          "130:structured:100009"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:structured:100005",
+        "130:structured:100001",
+        "130:structured:100003",
+        "130:structured:100002",
+        "130:structured:100007"
+      ],
+      "similarities": [
+        0.48009519384463784,
+        0.4770656364261108,
+        0.4617647394323927,
+        0.44859454030363344,
+        0.4307257065271781
+      ],
+      "latency_ms": 584.4878749921918,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "precision": 1.0,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q077",
+      "question": "Через сколько календарных дней после первого официального опубликования вводится в действие сам приказ 130?",
+      "category": "general",
+      "split": "development",
+      "evidence_groups": [
+        [
+          "130:regular:4"
+        ]
+      ],
+      "retrieved_keys": [
+        "130:regular:1",
+        "130:regular:15",
+        "130:regular:4",
+        "130:regular:139",
+        "130:regular:120"
+      ],
+      "similarities": [
+        0.40036223134244575,
+        0.41848350059040784,
+        0.40471910750882956,
+        0.47407295030214613,
+        0.43978037917487955
+      ],
+      "latency_ms": 402.6700420072302,
+      "metrics": {
+        "answerable": true,
+        "recall": 1.0,
+        "mrr": 0.3333333333333333,
+        "precision": 0.2,
+        "complete_evidence": true,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q081",
+      "question": "Сколько стоит билет на самолет в Стамбул?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [],
+      "similarities": [],
+      "latency_ms": 519.7221250273287,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": true
+      }
+    },
+    {
+      "id": "Q082",
+      "question": "Как приготовить борщ?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [],
+      "similarities": [],
+      "latency_ms": 527.81733404845,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": true
+      }
+    },
+    {
+      "id": "Q083",
+      "question": "Какой прогноз погоды завтра в Щучинске?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [],
+      "similarities": [],
+      "latency_ms": 397.57079200353473,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": true
+      }
+    },
+    {
+      "id": "Q084",
+      "question": "Как поменять колесо автомобиля?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [],
+      "similarities": [],
+      "latency_ms": 357.54208301659673,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": true
+      }
+    },
+    {
+      "id": "Q085",
+      "question": "Каков размер минимальной заработной платы учителя в Казахстане?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [
+        "130:regular:41",
+        "130:regular:40",
+        "130:regular:42",
+        "130:regular:27",
+        "130:regular:20"
+      ],
+      "similarities": [
+        0.5090854845560299,
+        0.5762242487731679,
+        0.5002720914085315,
+        0.49625277078916263,
+        0.5128578241598007
+      ],
+      "latency_ms": 360.89391610585153,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q087",
+      "question": "Какие темы по математике нужно пройти в седьмом классе по приказу 399?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [
+        "130:regular:23",
+        "130:regular:8",
+        "130:regular:7",
+        "130:regular:27",
+        "130:regular:32"
+      ],
+      "similarities": [
+        0.38108134792840165,
+        0.36618968854298706,
+        0.3645438700249587,
+        0.3569247794636632,
+        0.3611930667010649
+      ],
+      "latency_ms": 336.2207500031218,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": false
+      }
+    },
+    {
+      "id": "Q089",
+      "question": "Как получить визу в Великобританию?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [],
+      "similarities": [],
+      "latency_ms": 334.54958291258663,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": true
+      }
+    },
+    {
+      "id": "Q090",
+      "question": "Какой курс доллара к тенге сегодня?",
+      "category": "out_of_domain",
+      "split": "development",
+      "evidence_groups": [],
+      "retrieved_keys": [],
+      "similarities": [],
+      "latency_ms": 340.9946250030771,
+      "metrics": {
+        "answerable": false,
+        "recall": null,
+        "mrr": null,
+        "precision": null,
+        "complete_evidence": null,
+        "rejected": true
+      }
+    }
+  ]
+}

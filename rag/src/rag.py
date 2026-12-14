@@ -1,4 +1,8 @@
-from src.ranking import reciprocal_rank_fusion
+from src.ranking import (
+    reciprocal_rank_fusion,
+    rerank_hybrid_candidates,
+    HYBRID_RRF_K,
+)
 from src.query import detect_roles
 from src.embeddings import EmbeddingClient
 from src.database import DatabaseClient
@@ -121,25 +125,15 @@ class RAGEngine:
                 [doc["id"] for doc in lexical],
             ],
             weights=[0.6, 0.4],
-            k=60,
+            k=HYBRID_RRF_K,
         )
 
-        ranked = []
-
-        for document_id, doc in combined.items():
-            ranked.append({
-                **doc,
-                "ranking_score": scores[document_id],
-            })
-
-        ranked.sort(
-            key=lambda doc: (
-                -doc["ranking_score"],
-                doc["id"],
-            ),
+        return rerank_hybrid_candidates(
+            candidates=combined,
+            fusion_scores=scores,
+            roles=roles,
+            top_k=top_k,
         )
-
-        return ranked[:top_k]
 
     def ask(self, question: str, top_k: int = 5):
         if not question.strip():

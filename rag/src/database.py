@@ -210,7 +210,7 @@ class DatabaseClient:
                         ON d.terms @@
                         quote_literal(qt.lexeme)::tsquery
                     GROUP BY qt.lexeme, cs.total
-                    HAVING count(d.id) > 0
+
                 ),
                 scores AS (
                     SELECT

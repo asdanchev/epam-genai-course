@@ -39,3 +39,55 @@ def reciprocal_rank_fusion(
             )
 
     return scores
+
+
+MIN_QUERY_SIMILARITY = 0.30
+ROLE_MATCH_BONUS = 0.015
+HYBRID_RRF_K = 10
+
+
+def rerank_hybrid_candidates(
+    candidates,
+    fusion_scores,
+    roles,
+    top_k=5,
+):
+    """Apply relevance gating and role-aware reranking."""
+
+    if top_k <= 0:
+        raise ValueError("top_k must be positive")
+
+    if not candidates:
+        return []
+
+    max_similarity = max(
+        float(doc["similarity"])
+        for doc in candidates.values()
+    )
+
+    # Reject queries with insufficient semantic evidence.
+    if max_similarity < MIN_QUERY_SIMILARITY:
+        return []
+
+    ranked = []
+
+    for document_id, doc in candidates.items():
+        score = fusion_scores[document_id]
+
+        if doc["metadata"].get("role") in roles:
+            score += ROLE_MATCH_BONUS
+
+        ranked.append({
+            **doc,
+            "ranking_score": score,
+        })
+
+    ranked.sort(
+        key=lambda doc: (
+            -doc["ranking_score"],
+            -float(doc["similarity"]),
+            doc["id"],
+        )
+    )
+
+    return ranked[:top_k]

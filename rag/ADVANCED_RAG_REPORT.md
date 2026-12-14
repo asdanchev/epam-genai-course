@@ -436,3 +436,116 @@ stability verification remain necessary.
 
 Detailed results:
 results/enhanced_v23_dev_k5.json
+
+### Iteration 4 — Context-aware Reranking and Relevance Filtering
+
+Date: 2026-12-14
+Version: v2.4
+
+#### Motivation
+
+The hybrid retrieval iteration achieved
+the required MRR improvement but introduced
+regressions in several previously successful
+queries.
+
+Additionally, out-of-domain queries continued
+to receive irrelevant context.
+
+#### Implemented Changes
+
+- Reduced RRF smoothing constant from 60 to 10.
+- Added final role matching bonus of 0.015.
+- Introduced query-level cosine similarity
+  threshold of 0.30.
+- Corrected IDF normalization to account for
+  query terms absent from the corpus.
+- Added eight reranking unit tests.
+
+Threshold selection was based exclusively
+on development dataset diagnostics.
+
+#### Automated Tests
+
+41 unit tests passed.
+
+#### Evaluation Results
+
+| Metric | Baseline | v2.4 | Relative change |
+|---|---:|---:|---:|
+| Evidence Recall@5 | 0.7404 | 0.9808 | +32.47% |
+| MRR@5 | 0.6330 | 0.8702 | +37.47% |
+| Precision@5 | 0.2154 | 0.3731 | +73.21% |
+| Complete Evidence Rate | 0.7308 | 0.9808 | +34.21% |
+| Rejection Rate | 0.0000 | 0.7500 | N/A |
+| False Rejection Rate | 0.0000 | 0.0000 | Unchanged |
+| Mean latency (ms) | 339.7228 | 393.9309 | +15.96% |
+| Median latency (ms) | 293.7766 | 361.0734 | +22.91% |
+
+#### Qualitative Analysis
+
+Complete evidence was retrieved for
+51 out of 52 answerable development questions.
+
+Complete retrieval failures decreased
+from 13 to 1, representing a 92.31%
+reduction relative to the baseline.
+
+The regressions observed in Q001 and Q021
+were addressed.
+
+Q032 returned to the first ranking position.
+
+Six out of eight out-of-domain queries
+were successfully rejected.
+
+No answerable development queries
+were incorrectly rejected.
+
+#### Remaining Limitations
+
+- Q039 remains a complete retrieval failure.
+- Semantically related but unsupported
+  questions may still pass the relevance gate.
+- The final iteration combines several changes,
+  so their individual contributions were not
+  isolated through ablation experiments.
+- Retrieval latency increased compared
+  with the original baseline.
+- Retrieval metrics do not directly measure
+  generated answer correctness.
+- The dataset has not undergone independent
+  human annotation review.
+
+#### Conclusion
+
+Both predefined primary metrics exceeded
+the required 30% relative improvement
+on the development dataset.
+
+Further retrieval optimization is stopped
+to reduce the risk of overfitting.
+
+Version v2.4 is selected for final
+holdout evaluation.
+
+Detailed results:
+results/enhanced_v24_dev_k5.json
+
+#### End-to-End Control Flow Verification
+
+Three additional unit tests verify that:
+
+- Rejected queries do not trigger LLM generation.
+- Empty questions are rejected before retrieval.
+- Accepted queries pass retrieved evidence
+  to the language model.
+
+Total automated unit tests: 44.
+
+These tests use mocked components and verify
+application control flow rather than generated
+answer factual correctness.
+
+The final retrieval configuration is frozen
+before holdout evaluation.
