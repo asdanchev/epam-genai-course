@@ -269,3 +269,88 @@ Anton Danchev
 EPAM Tech Orda — Generative AI Program
 
 Module 3: Retrieval-Augmented Generation
+
+## Module 4 — Advanced RAG
+
+### Overview
+
+The original AI Methodologist RAG system
+was enhanced through iterative,
+measurement-driven retrieval optimization.
+
+### Advanced Retrieval Techniques
+
+- Domain-specific query expansion.
+- Multi-role query detection.
+- Soft metadata-aware ranking.
+- PostgreSQL Russian full-text search.
+- IDF-weighted lexical retrieval.
+- Weighted Reciprocal Rank Fusion.
+- Context-aware reranking.
+- Semantic relevance gating.
+
+### Evaluation Framework
+
+The automated evaluation framework includes:
+
+- 90 evaluation questions.
+- 60 development questions.
+- 30 holdout questions.
+- 158 document chunks.
+- 44 automated unit tests.
+- Three repeated evaluations per final
+  and baseline configuration.
+
+### Experimental Results
+
+| Metric | Baseline | Final | Development improvement |
+|---|---:|---:|---:|
+| Evidence Recall@5 | 0.7404 | 0.9808 | +32.47% |
+| MRR@5 | 0.6330 | 0.8702 | +37.47% |
+| Precision@5 | 0.2154 | 0.3731 | +73.21% |
+| Rejection Rate | 0% | 75% | +75 pp |
+
+Both predefined primary metrics exceeded
+the 30% improvement target on development.
+
+On the holdout dataset, Recall@5 improved
+by 4.76%, MRR@5 by 11.72%, and Precision@5
+by 35.29%.
+
+All reported retrieval quality metrics
+were reproducible across three runs.
+
+### Research Report
+
+See [ADVANCED_RAG_REPORT.md](ADVANCED_RAG_REPORT.md)
+for the complete experimental methodology,
+architecture changes, benchmark results,
+limitations, and conclusions.
+
+### Experimental Versions
+
+| Version | Description |
+|---|---|
+| v2.1 | Original baseline |
+| v2.2 | Advanced query routing |
+| v2.3 | Hybrid search with weighted RRF |
+| v2.4 | Context-aware reranking and relevance gating |
+
+### Run Automated Tests
+
+    python -m unittest discover -s tests -p "test_*.py" -v
+
+### Run Evaluation
+
+    python -m evaluation.benchmark \
+        --name final-development \
+        --split development \
+        --top-k 5 \
+        --output results/reproduced_dev.json
+
+### Compare Experimental Results
+
+    python -m evaluation.compare
+
+All original experimental results are
+preserved in the results directory.

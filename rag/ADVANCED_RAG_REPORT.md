@@ -831,4 +831,3 @@ benchmark results in the results directory.
 - results/stability_*.json
 - results/final_comparison.json
 - tests/
-

@@ -68,6 +68,55 @@ The experiment demonstrates:
 The experiment highlights the importance of human supervision,
 error handling, and output validation in AI-assisted development.
 
+### 5. AI Methodologist — RAG System (Module 3)
+
+[View the RAG project](rag/README.md)
+
+A practical Retrieval-Augmented Generation system
+for educational regulations in Kazakhstan.
+
+The system uses Python, PostgreSQL, pgvector,
+OpenAI embeddings, and Streamlit.
+
+### 6. Advanced RAG Research (Module 4)
+
+[Read the research report](rag/ADVANCED_RAG_REPORT.md)
+
+[View the evaluation framework](rag/evaluation/)
+
+[View experimental results](rag/results/)
+
+An iterative research project focused on
+improving retrieval quality through:
+
+- Advanced query expansion.
+- Multi-role detection.
+- Hybrid semantic and lexical retrieval.
+- IDF weighting.
+- Reciprocal Rank Fusion.
+- Context-aware reranking.
+- Relevance filtering.
+
+Research highlights:
+
+- 90 evaluation questions.
+- 158 indexed document chunks.
+- 44 automated unit tests.
+- Four experimental architecture versions.
+- 14 benchmark runs.
+- Reproducible retrieval quality metrics.
+
+| Metric | Development improvement | Holdout improvement |
+|---|---:|---:|
+| Evidence Recall@5 | +32.47% | +4.76% |
+| MRR@5 | +37.47% | +11.72% |
+| Precision@5 | +73.21% | +35.29% |
+
+Both predefined primary metrics exceeded
+the 30% improvement target on development.
+Holdout evaluation confirmed positive,
+although smaller, primary metric improvements.
+
 ## Technologies and Tools
 
 - Generative AI
